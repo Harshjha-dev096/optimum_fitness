@@ -1,692 +1,984 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-
-  <title>OPTIMUM FITNESS</title>
-
-  <!-- FONTS -->
-
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
-
-  <style>
-
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-    }
-
-    body{
-      overflow:hidden;
-      background:#000;
-      font-family:'Montserrat',sans-serif;
-      transition: opacity 1s ease;
-    }
-
-    /* MAIN */
-
-    .loader{
-      position:relative;
-      width:100%;
-      height:100vh;
-      overflow:hidden;
-
-      display:flex;
-      justify-content:center;
-      align-items:center;
-
-      perspective:1400px;
-    }
-
-    /* VIDEO BG */
-
-    .bg-video{
-      position:absolute;
-      top:0;
-      left:0;
-
-      width:100%;
-      height:100%;
-
-      object-fit:cover;
-
-      filter:
-      brightness(.18)
-      contrast(1.3)
-      saturate(0);
-
-      transform:scale(1.15);
-
-      animation:bgZoom 8s infinite alternate ease-in-out;
-    }
-
-    @keyframes bgZoom{
-
-      from{
-        transform:scale(1.1);
-      }
-
-      to{
-        transform:scale(1.2);
-      }
-
-    }
-
-    /* OVERLAY */
-
-    .overlay{
-      position:absolute;
-      width:100%;
-      height:100%;
-
-      background:
-      linear-gradient(
-      to bottom,
-      rgba(0,0,0,.75),
-      rgba(0,0,0,.45),
-      rgba(0,0,0,.92));
-    }
-
-    /* MOVING LIGHT */
-
-    .moving-light{
-      position:absolute;
-
-      width:500px;
-      height:120vh;
-
-      background:
-      linear-gradient(
-      to right,
-      transparent,
-      rgba(255,196,0,.12),
-      transparent);
-
-      transform:rotate(15deg);
-
-      animation:lightMove 6s linear infinite;
-    }
-
-    @keyframes lightMove{
-
-      from{
-        left:-40%;
-      }
-
-      to{
-        left:140%;
-      }
-
-    }
-
-    /* PARTICLES */
-
-    .particles{
-      position:absolute;
-      width:100%;
-      height:100%;
-      overflow:hidden;
-    }
-
-    .particles span{
-      position:absolute;
-
-      width:4px;
-      height:4px;
-
-      background:#ffc400;
-
-      border-radius:50%;
-
-      opacity:.5;
-
-      animation:particleFloat linear infinite;
-    }
-
-    .particles span:nth-child(1){
-      left:10%;
-      animation-duration:7s;
-    }
-
-    .particles span:nth-child(2){
-      left:25%;
-      animation-duration:9s;
-    }
-
-    .particles span:nth-child(3){
-      left:40%;
-      animation-duration:6s;
-    }
-
-    .particles span:nth-child(4){
-      left:60%;
-      animation-duration:8s;
-    }
-
-    .particles span:nth-child(5){
-      left:80%;
-      animation-duration:7s;
-    }
-
-    @keyframes particleFloat{
-
-      from{
-        transform:
-        translateY(100vh)
-        scale(.5);
-
-        opacity:0;
-      }
-
-      to{
-        transform:
-        translateY(-100vh)
-        scale(1.3);
-
-        opacity:1;
-      }
-
-    }
-
-    /* CONTENT */
-
-    .content{
-      position:relative;
-      z-index:10;
-
-      text-align:center;
-
-      transform-style:preserve-3d;
-
-      animation:contentFloat 5s infinite ease-in-out;
-    }
-
-    @keyframes contentFloat{
-
-      0%{
-        transform:
-        rotateX(0deg)
-        rotateY(0deg)
-        translateY(0px);
-      }
-
-      50%{
-        transform:
-        rotateX(4deg)
-        rotateY(-4deg)
-        translateY(-12px);
-      }
-
-      100%{
-        transform:
-        rotateX(0deg)
-        rotateY(0deg)
-        translateY(0px);
-      }
-
-    }
-
-    /* SMALL TAG */
-
-    .tag{
-      color:#ffc400;
-
-      letter-spacing:8px;
-
-      font-size:14px;
-
-      margin-bottom:20px;
-
-      opacity:.8;
-    }
-
-    /* LOGO */
-
-    .logo{
-      font-family:'Anton',sans-serif;
-
-      font-size:180px;
-
-      line-height:1;
-
-      color:#fff;
-
-      letter-spacing:10px;
-
-      text-transform:uppercase;
-
-      position:relative;
-
-      transform-style:preserve-3d;
-
-      animation:logo3d 4s infinite ease-in-out;
-    }
-
-    .logo span{
-      color:#ffc400;
-    }
-
-    /* 3D SHADOW LAYERS */
-
-    .logo::before,
-    .logo::after{
-      content:"OPTIMUM";
-
-      position:absolute;
-      left:0;
-      top:0;
-
-      width:100%;
-      height:100%;
-
-      z-index:-1;
-    }
-
-    .logo::before{
-      color:rgba(255,196,0,.2);
-
-      transform:
-      translateZ(-20px)
-      translateX(6px)
-      translateY(6px);
-
-      filter:blur(4px);
-    }
-
-    .logo::after{
-      color:rgba(255,255,255,.08);
-
-      transform:
-      translateZ(-40px)
-      translateX(12px)
-      translateY(12px);
-
-      filter:blur(10px);
-    }
-
-    @keyframes logo3d{
-
-      0%{
-        transform:
-        rotateY(0deg)
-        rotateX(0deg);
-      }
-
-      50%{
-        transform:
-        rotateY(8deg)
-        rotateX(4deg);
-      }
-
-      100%{
-        transform:
-        rotateY(0deg)
-        rotateX(0deg);
-      }
-
-    }
-
-    /* SUBTITLE */
-
-    .subtitle{
-      margin-top:10px;
-
-      color:#aaa;
-
-      letter-spacing:10px;
-
-      font-size:15px;
-    }
-
-    /* MOTIVATION */
-
-    .motivation{
-      margin-top:45px;
-
-      color:#fff;
-
-      letter-spacing:5px;
-
-      font-size:20px;
-
-      font-weight:300;
-    }
-
-    .motivation span{
-      color:#ffc400;
-    }
-
-    /* LOADING */
-
-    .loading-wrapper{
-      position:absolute;
-
-      bottom:70px;
-      left:50%;
-
-      transform:translateX(-50%);
-
-      width:340px;
-
-      z-index:20;
-    }
-
-    .loading-line{
-      width:100%;
-      height:2px;
-
-      background:rgba(255,255,255,.12);
-
-      overflow:hidden;
-
-      position:relative;
-    }
-
-    .loading-line::before{
-      content:'';
-
-      position:absolute;
-
-      width:40%;
-      height:100%;
-
-      background:#ffc400;
-
-      box-shadow:
-      0 0 15px rgba(255,196,0,.9);
-
-      animation:loading 1.2s infinite;
-    }
-
-    @keyframes loading{
-
-      0%{
-        left:-40%;
-      }
-
-      100%{
-        left:100%;
-      }
-
-    }
-
-    .loading-text{
-      margin-top:18px;
-
-      text-align:center;
-
-      color:#888;
-
-      letter-spacing:8px;
-
-      font-size:13px;
-    }
-
-    .loading-text span{
-      color:#ffc400;
-    }
-
-    /* SIDE TEXT */
-
-    .side-left,
-    .side-right{
-      position:absolute;
-
-      top:50%;
-
-      color:rgba(255,255,255,.12);
-
-      letter-spacing:8px;
-
-      font-size:12px;
-    }
-
-    .side-left{
-      left:20px;
-      transform:rotate(-90deg);
-    }
-
-    .side-right{
-      right:20px;
-      transform:rotate(90deg);
-    }
-
-    /* RESPONSIVE */
-
-    @media(max-width:768px){
-
-      .logo{
-        font-size:90px;
-      }
-
-      .subtitle{
-        font-size:11px;
-        letter-spacing:5px;
-      }
-
-      .motivation{
-        font-size:14px;
-      }
-
-      .loading-wrapper{
-        width:220px;
-      }
-
-      .side-left,
-      .side-right{
-        display:none;
-      }
-
-    }
-
-    @media (max-width: 1024px) {
-
-  .logo{
-    font-size:120px;
-    letter-spacing:8px;
-  }
-
-  .tag{
-    font-size:13px;
-    letter-spacing:6px;
-  }
-
-  .motivation{
-    font-size:16px;
-  }
-
-  .loading-wrapper{
-    width:260px;
-  }
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OPTIMUM FITNESS — Loading</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@200;300;400;600;700;900&family=Barlow:wght@300;400&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root {
+  --black:    #050505;
+  --gold:     #ffc400;
+  --gold2:    #ffaa00;
+  --gold-dim: rgba(255,196,0,0.12);
+  --gold-glow:rgba(255,196,0,0.45);
+  --white:    #ffffff;
+  --grey:     rgba(255,255,255,0.45);
 }
-
-/* MOBILE */
-@media (max-width: 768px){
-
-  .logo{
-    font-size:85px;
-    letter-spacing:6px;
-  }
-
-  .tag{
-    font-size:11px;
-    letter-spacing:5px;
-  }
-
-  .subtitle{
-    font-size:12px;
-    letter-spacing:6px;
-  }
-
-  .motivation{
-    font-size:14px;
-    letter-spacing:4px;
-  }
-
-  .loading-wrapper{
-    width:220px;
-    bottom:60px;
-  }
-
-  .moving-light{
-    width:300px;
-  }
-
-  .side-left,
-  .side-right{
-    display:none;
-  }
-
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html, body {
+  width: 100%; height: 100%;
+  overflow: hidden;
+  background: var(--black);
+  font-family: 'Barlow Condensed', sans-serif;
+  color: var(--white);
+  cursor: none;
 }
-
-/* SMALL MOBILE */
-@media (max-width: 480px){
-
-  .logo{
-    font-size:60px;
-    letter-spacing:4px;
-  }
-
-  .tag{
-    font-size:10px;
-    letter-spacing:4px;
-  }
-
-  .loading-wrapper{
-    width:180px;
-  }
-
-  .loading-text{
-    font-size:11px;
-    letter-spacing:5px;
-  }
-
+/* ── CURSOR ──────────────────────────────────────────────────────── */
+#cur {
+  position: fixed;
+  width: 10px; height: 10px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%,-50%);
+  mix-blend-mode: difference;
+  transition: width .2s, height .2s;
 }
-
-/* VERY SMALL HEIGHT DEVICES */
-@media (max-height: 600px){
-
-  .loading-wrapper{
-    bottom:30px;
-  }
-
-  .motivation{
-    margin-top:25px;
-    font-size:14px;
-  }
-
+#cur-ring {
+  position: fixed;
+  width: 44px; height: 44px;
+  border: 1px solid rgba(255,196,0,0.5);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%,-50%);
+  transition: width .35s ease, height .35s ease;
 }
-
-/* iPhone SAFE FIX */
-@supports (-webkit-touch-callout: none) {
-
-  .loader{
-    height:100vh;
-    height:-webkit-fill-available;
-  }
-
+/* ── CANVAS ──────────────────────────────────────────────────────── */
+#bg-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
 }
-
-  </style>
-
+/* ── GRAIN OVERLAY ───────────────────────────────────────────────── */
+#grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  opacity: 0.035;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 200px 200px;
+  animation: grainMove 0.4s steps(1) infinite;
+}
+@keyframes grainMove {
+  0%   { background-position: 0 0; }
+  25%  { background-position: -60px 40px; }
+  50%  { background-position: 40px -60px; }
+  75%  { background-position: -80px -80px; }
+  100% { background-position: 60px 20px; }
+}
+/* ── GRID OVERLAY ────────────────────────────────────────────────── */
+#grid {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255,196,0,0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,196,0,0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 20%, transparent 80%);
+}
+/* ── VIGNETTE ────────────────────────────────────────────────────── */
+#vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(ellipse 90% 90% at 50% 50%,
+    transparent 40%, rgba(5,5,5,0.6) 80%, rgba(5,5,5,0.97) 100%);
+}
+/* ── SCAN LINE ───────────────────────────────────────────────────── */
+#scanline {
+  position: fixed;
+  left: 0; right: 0;
+  height: 2px;
+  z-index: 3;
+  background: linear-gradient(90deg, transparent, rgba(255,196,0,0.25), transparent);
+  animation: scan 4s linear infinite;
+  pointer-events: none;
+}
+@keyframes scan { 0%{top:-2px;} 100%{top:100%;} }
+/* ── LOADER SHELL ────────────────────────────────────────────────── */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+}
+/* ── ENERGY CORE ─────────────────────────────────────────────────── */
+.core-wrap {
+  position: relative;
+  width: 200px; height: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 52px;
+}
+/* outer pulse halo */
+.halo {
+  position: absolute;
+  inset: -30px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,196,0,0.08) 0%, transparent 65%);
+  animation: haloPulse 2.4s ease-in-out infinite;
+}
+.halo-2 {
+  position: absolute;
+  inset: -55px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,196,0,0.03) 0%, transparent 60%);
+  animation: haloPulse 3.2s ease-in-out infinite reverse;
+}
+@keyframes haloPulse {
+  0%,100%{ transform:scale(0.9); opacity:0.5; }
+  50%    { transform:scale(1.1); opacity:1; }
+}
+/* rings */
+.ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px solid transparent;
+}
+.ring-1 {
+  inset: 0;
+  border-top-color: var(--gold);
+  border-right-color: rgba(255,196,0,0.3);
+  border-bottom-color: transparent;
+  border-left-color: rgba(255,196,0,0.15);
+  animation: rot 1.6s linear infinite;
+  filter: drop-shadow(0 0 8px rgba(255,196,0,0.8));
+}
+.ring-2 {
+  inset: 12px;
+  border-top-color: transparent;
+  border-right-color: rgba(255,196,0,0.5);
+  border-bottom-color: var(--gold2);
+  border-left-color: transparent;
+  animation: rot 2.4s linear infinite reverse;
+  filter: drop-shadow(0 0 5px rgba(255,196,0,0.5));
+}
+.ring-3 {
+  inset: 24px;
+  border-top-color: rgba(255,196,0,0.6);
+  border-right-color: transparent;
+  border-bottom-color: transparent;
+  border-left-color: rgba(255,196,0,0.3);
+  animation: rot 1.1s linear infinite;
+  filter: drop-shadow(0 0 3px rgba(255,196,0,0.4));
+}
+/* outer deco ring (large, slow) */
+.ring-outer {
+  position: absolute;
+  inset: -18px;
+  border-radius: 50%;
+  border: 1px dashed rgba(255,196,0,0.12);
+  animation: rot 20s linear infinite reverse;
+}
+@keyframes rot { to { transform: rotate(360deg); } }
+/* tick marks on ring-1 */
+.tick-wrap {
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  animation: rot 8s linear infinite;
+}
+.tick {
+  position: absolute;
+  width: 4px; height: 1px;
+  background: rgba(255,196,0,0.6);
+  top: 50%;
+  left: 50%;
+  transform-origin: left center;
+}
+/* ── LOGO CONTAINER (replaces orb + core-dot) ── */
+.logo-container {
+  position: absolute;
+  inset: 30px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 40% 35%,
+    rgba(255,220,80,0.08) 0%,
+    rgba(20,15,5,0.95) 55%,
+    rgba(5,5,5,0.98) 100%);
+  border: 1px solid rgba(255,196,0,0.2);
+  backdrop-filter: blur(8px);
+  animation: logoPulse 2.8s ease-in-out infinite;
+  overflow: hidden;
+}
+.logo-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, transparent 60%, rgba(255,196,0,0.06) 100%, transparent 100%);
+  animation: rot 4s linear infinite;
+}
+@keyframes logoPulse {
+  0%,100%{
+    box-shadow: 0 0 20px rgba(255,196,0,0.15), inset 0 0 20px rgba(255,196,0,0.05);
+  }
+  50%{
+    box-shadow: 0 0 50px rgba(255,196,0,0.4), 0 0 100px rgba(255,196,0,0.12), inset 0 0 30px rgba(255,196,0,0.1);
+  }
+}
+/* ── PNG LOGO IMAGE ── */
+.logo-img {
+  width: 70%;
+  height: 70%;
+  object-fit: contain;
+  position: relative;
+  z-index: 2;
+  animation: logoGlow 2.8s ease-in-out infinite;
+  filter: drop-shadow(0 0 8px rgba(255,196,0,0.6));
+}
+@keyframes logoGlow {
+  0%,100%{ filter: drop-shadow(0 0 6px rgba(255,196,0,0.5)); }
+  50%    { filter: drop-shadow(0 0 20px rgba(255,196,0,0.9)) drop-shadow(0 0 40px rgba(255,196,0,0.4)); }
+}
+/* cross hair lines */
+.crosshair {
+  position: absolute;
+  inset: 0;
+  animation: rot 12s linear infinite reverse;
+}
+.ch-h, .ch-v {
+  position: absolute;
+  background: linear-gradient(90deg, transparent, rgba(255,196,0,0.15), transparent);
+}
+.ch-h { width:100%; height:1px; top:50%; transform:translateY(-50%); }
+.ch-v { height:100%; width:1px; left:50%; transform:translateX(-50%);
+        background: linear-gradient(180deg, transparent, rgba(255,196,0,0.15), transparent); }
+/* corner brackets */
+.brackets {
+  position: absolute;
+  inset: -8px;
+  pointer-events: none;
+}
+.bracket {
+  position: absolute;
+  width: 16px; height: 16px;
+  border-color: rgba(255,196,0,0.5);
+  border-style: solid;
+}
+.bracket.tl { top:0;    left:0;  border-width:1.5px 0 0 1.5px; }
+.bracket.tr { top:0;    right:0; border-width:1.5px 1.5px 0 0; }
+.bracket.bl { bottom:0; left:0;  border-width:0 0 1.5px 1.5px; }
+.bracket.br { bottom:0; right:0; border-width:0 1.5px 1.5px 0; }
+/* ── BRAND TEXT ──────────────────────────────────────────────────── */
+.brand-block {
+  text-align: center;
+  margin-bottom: 48px;
+  position: relative;
+}
+.brand-eyebrow {
+  font-size: 0.6rem;
+  letter-spacing: 0.7em;
+  color: var(--grey);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.3s forwards ease;
+}
+.brand-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.8rem, 7vw, 5.5rem);
+  letter-spacing: 0.08em;
+  line-height: 1;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.5s forwards ease;
+  position: relative;
+  display: inline-block;
+}
+.brand-name .opt {
+  color: var(--gold);
+  text-shadow: 0 0 30px rgba(255,196,0,0.5), 0 0 80px rgba(255,196,0,0.15);
+  position: relative;
+}
+.brand-name .opt::after {
+  content:'';
+  position: absolute;
+  bottom: -4px; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  animation: lineExpand 1s 1.2s both ease;
+}
+@keyframes lineExpand { from{transform:scaleX(0);} to{transform:scaleX(1);} }
+.brand-tagline {
+  font-size: 0.65rem;
+  letter-spacing: 0.55em;
+  color: var(--grey);
+  text-transform: uppercase;
+  margin-top: 14px;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.8s forwards ease;
+}
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(16px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+/* ── PROGRESS ────────────────────────────────────────────────────── */
+.progress-block {
+  width: clamp(260px, 40vw, 400px);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0;
+  animation: fadeUp 0.7s 1s forwards ease;
+}
+.progress-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.progress-label {
+  font-size: 0.55rem;
+  letter-spacing: 0.5em;
+  color: var(--grey);
+  text-transform: uppercase;
+}
+.progress-pct {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.1rem;
+  color: var(--gold);
+  letter-spacing: 0.1em;
+  text-shadow: 0 0 12px rgba(255,196,0,0.5);
+  min-width: 50px;
+  text-align: right;
+}
+.progress-track {
+  width: 100%;
+  height: 2px;
+  background: rgba(255,255,255,0.06);
+  position: relative;
+  border-radius: 1px;
+  overflow: visible;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--gold2), var(--gold), #fff6c0);
+  border-radius: 1px;
+  box-shadow: 0 0 10px rgba(255,196,0,0.8), 0 0 25px rgba(255,196,0,0.3);
+  transition: width 0.06s linear;
+  position: relative;
+}
+.progress-fill::after {
+  content:'';
+  position: absolute;
+  right: -2px; top: -3px;
+  width: 4px; height: 8px;
+  background: white;
+  border-radius: 2px;
+  box-shadow: 0 0 8px white, 0 0 20px var(--gold);
+  opacity: 0.9;
+}
+.progress-segs {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 10%;
+  pointer-events: none;
+}
+.seg-mark {
+  width: 1px; height: 100%;
+  background: rgba(255,255,255,0.15);
+  align-self: center;
+}
+.status-text {
+  font-size: 0.55rem;
+  letter-spacing: 0.4em;
+  color: rgba(255,255,255,0.22);
+  text-transform: uppercase;
+  text-align: center;
+  margin-top: 4px;
+  min-height: 14px;
+  transition: opacity 0.3s;
+}
+/* ── DATA LINES (decorative) ─────────────────────────────────────── */
+.data-lines {
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+.data-line {
+  position: absolute;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,196,0,0.18), transparent);
+  animation: dataFlow linear infinite;
+  opacity: 0;
+}
+@keyframes dataFlow {
+  0%   { transform:translateX(-100%); opacity:0; }
+  5%   { opacity:1; }
+  95%  { opacity:1; }
+  100% { transform:translateX(200%); opacity:0; }
+}
+/* ── CORNER HUD ──────────────────────────────────────────────────── */
+.hud {
+  position: fixed;
+  z-index: 10;
+  font-size: 0.5rem;
+  letter-spacing: 0.35em;
+  color: rgba(255,196,0,0.3);
+  text-transform: uppercase;
+  font-family: 'Barlow Condensed', monospace;
+  pointer-events: none;
+  opacity: 0;
+  animation: fadeUp 0.6s 1.4s forwards ease;
+}
+.hud-tl { top:28px; left:28px; }
+.hud-tr { top:28px; right:28px; text-align:right; }
+.hud-bl { bottom:28px; left:28px; }
+.hud-br { bottom:28px; right:28px; text-align:right; }
+/* ── ENTER BUTTON (shows at 100%) ────────────────────────────────── */
+#enter-btn {
+  position: fixed;
+  bottom: 60px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  opacity: 0;
+  z-index: 20;
+  background: transparent;
+  border: 1px solid rgba(255,196,0,0.5);
+  color: var(--gold);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  padding: 14px 40px;
+  cursor: none;
+  transition: opacity 0.6s, transform 0.6s, background 0.3s, box-shadow 0.3s;
+  clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+}
+#enter-btn.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+#enter-btn:hover {
+  background: rgba(255,196,0,0.08);
+  box-shadow: 0 0 30px rgba(255,196,0,0.2);
+}
+/* ── SHUTTER EXIT ────────────────────────────────────────────────── */
+#shutter {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  pointer-events: none;
+}
+.sh-panel {
+  flex: 1;
+  background: var(--black);
+  transform-origin: top;
+  transform: scaleY(0);
+}
+#shutter.closing .sh-panel {
+  animation: shutterClose 0.7s cubic-bezier(0.76,0,0.24,1) forwards;
+}
+#shutter.opening .sh-panel {
+  animation: shutterOpen 0.8s cubic-bezier(0.76,0,0.24,1) forwards;
+}
+@keyframes shutterClose { from{transform:scaleY(0);} to{transform:scaleY(1);} }
+@keyframes shutterOpen  { from{transform:scaleY(1);} to{transform:scaleY(0);} }
+/* ── GYM SILHOUETTE ELEMENTS ─────────────────────────────────────── */
+.gym-silhouettes {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+.gym-sil {
+  position: absolute;
+  opacity: 0;
+  animation: silFadeIn 1.5s ease forwards;
+}
+@keyframes silFadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+/* floating pulse for silhouettes */
+.gym-sil svg {
+  animation: silFloat 6s ease-in-out infinite;
+}
+.gym-sil:nth-child(2) svg { animation-delay: -2s; }
+.gym-sil:nth-child(3) svg { animation-delay: -4s; }
+.gym-sil:nth-child(4) svg { animation-delay: -1s; }
+.gym-sil:nth-child(5) svg { animation-delay: -3s; }
+@keyframes silFloat {
+  0%,100% { transform: translateY(0px) rotate(0deg); }
+  50%     { transform: translateY(-8px) rotate(1deg); }
+}
+</style>
 </head>
-
 <body>
-
-  <div class="loader">
-
-    <!-- VIDEO -->
-
-    <video autoplay muted loop playsinline class="bg-video">
-
-      <source src="https://cdn.coverr.co/videos/coverr-man-working-out-in-the-gym-1560677718784?download=1080p" type="video/mp4">
-
-    </video>
-
-    <!-- OVERLAY -->
-
-    <div class="overlay"></div>
-
-    <!-- MOVING LIGHT -->
-
-    <div class="moving-light"></div>
-
-    <!-- PARTICLES -->
-
-    <div class="particles">
-
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-      <span></span>
-
+<!-- CURSOR -->
+<div id="cur"></div>
+<div id="cur-ring"></div>
+<!-- CANVAS: Three.js bg -->
+<canvas id="bg-canvas"></canvas>
+<!-- FX LAYERS -->
+<div id="grain"></div>
+<div id="grid"></div>
+<div id="vignette"></div>
+<div id="scanline"></div>
+<!-- GYM SILHOUETTES -->
+<div class="gym-silhouettes" id="gymSils"></div>
+<!-- DATA LINES -->
+<div class="data-lines" id="dataLines"></div>
+<!-- CORNER HUD -->
+<div class="hud hud-tl">System Init<br>v4.0.2024</div>
+<div class="hud hud-tr">Node: OF-∞<br>Secure Link</div>
+<div class="hud hud-bl">Lat: 28.67°N<br>Lng: 77.45°E</div>
+<div class="hud hud-br" id="hudClock">00:00:00<br>UTC+5:30</div>
+<!-- LOADER -->
+<div id="loader">
+  <!-- Energy Core with Logo -->
+  <div class="core-wrap">
+    <div class="halo"></div>
+    <div class="halo-2"></div>
+    <!-- Outer deco ring -->
+    <div class="ring ring-outer"></div>
+    <div class="ring ring-1"></div>
+    <div class="ring ring-2"></div>
+    <div class="ring ring-3"></div>
+    <!-- tick marks -->
+    <div class="tick-wrap" id="tickWrap"></div>
+    <div class="crosshair">
+      <div class="ch-h"></div>
+      <div class="ch-v"></div>
     </div>
-
-    <!-- CONTENT -->
-
-    <div class="content">
-
-      <div class="tag">
-        PREMIUM FITNESS EXPERIENCE
-      </div>
-
-      <div class="logo">
-        <span>OPTIMUM FITNESS</span>
-      </div>
-
-      
-
-      
-
+    <!-- LOGO INSIDE CORE — Replace "logo.png" with your actual logo file -->
+    <div class="logo-container">
+      <img src="logo.png" alt="Optimum Fitness Logo" class="logo-img">
     </div>
-
-    <!-- LOADING -->
-
-    <div class="loading-wrapper">
-
-      <div class="loading-line"></div>
-
-      <div class="loading-text">
-        LOADING <span>•••</span>
-      </div>
-
+    <div class="brackets">
+      <div class="bracket tl"></div>
+      <div class="bracket tr"></div>
+      <div class="bracket bl"></div>
+      <div class="bracket br"></div>
     </div>
-
-    <!-- SIDE TEXT -->
-
-    <div class="side-left">
-      STRENGTH • DISCIPLINE • POWER
-    </div>
-
-    <div class="side-right">
-      PREMIUM PERFORMANCE EXPERIENCE
-    </div>
-
   </div>
-
-  <script>
-  // total loader time (you can adjust)
-  const LOADER_TIME = 3500;
-
+  <!-- Brand -->
+  <div class="brand-block">
+    <div class="brand-eyebrow">Welcome to</div>
+    <div class="brand-name"><span class="opt">OPTIMUM</span>&nbsp;FITNESS</div>
+    <div class="brand-tagline">Train Hard &nbsp;·&nbsp; Live Strong &nbsp;·&nbsp; Be Elite</div>
+  </div>
+  <!-- Progress -->
+  <div class="progress-block">
+    <div class="progress-meta">
+      <span class="progress-label">Loading Universe</span>
+      <span class="progress-pct" id="pctText">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-segs">
+        <div class="seg-mark"></div><div class="seg-mark"></div>
+        <div class="seg-mark"></div><div class="seg-mark"></div>
+        <div class="seg-mark"></div><div class="seg-mark"></div>
+        <div class="seg-mark"></div>
+      </div>
+      <div class="progress-fill" id="progFill"></div>
+    </div>
+    <div class="status-text" id="statusText">Initializing core systems…</div>
+  </div>
+</div>
+<!-- ENTER BUTTON -->
+<button id="enter-btn" onclick="enterSite()">ENTER THE UNIVERSE</button>
+<!-- SHUTTER -->
+<div id="shutter">
+  <div class="sh-panel" style="animation-delay:0s"></div>
+  <div class="sh-panel" style="animation-delay:0.08s"></div>
+  <div class="sh-panel" style="animation-delay:0.16s"></div>
+  <div class="sh-panel" style="animation-delay:0.24s"></div>
+  <div class="sh-panel" style="animation-delay:0.32s"></div>
+  <div class="sh-panel" style="animation-delay:0.4s"></div>
+</div>
+<script>
+// ─── CURSOR ──────────────────────────────────────────────────────────
+const cur = document.getElementById('cur');
+const curRing = document.getElementById('cur-ring');
+let mx = window.innerWidth/2, my = window.innerHeight/2;
+let rx = mx, ry = my;
+document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+(function cursorLoop() {
+  rx += (mx - rx) * 0.1;
+  ry += (my - ry) * 0.1;
+  cur.style.left = mx + 'px';
+  cur.style.top  = my + 'px';
+  curRing.style.left = rx + 'px';
+  curRing.style.top  = ry + 'px';
+  requestAnimationFrame(cursorLoop);
+})();
+// ─── CLOCK HUD ───────────────────────────────────────────────────────
+const hudClock = document.getElementById('hudClock');
+function updateClock() {
+  const now = new Date();
+  const h = String(now.getHours()).padStart(2,'0');
+  const m = String(now.getMinutes()).padStart(2,'0');
+  const s = String(now.getSeconds()).padStart(2,'0');
+  hudClock.innerHTML = `${h}:${m}:${s}<br>UTC+5:30`;
+}
+updateClock();
+setInterval(updateClock, 1000);
+// ─── TICK MARKS ──────────────────────────────────────────────────────
+const tickWrap = document.getElementById('tickWrap');
+for (let i = 0; i < 24; i++) {
+  const t = document.createElement('div');
+  t.className = 'tick';
+  const angle = (i / 24) * 360;
+  const r = 97;
+  const rad = angle * Math.PI / 180;
+  const x = 100 + r * Math.cos(rad - Math.PI/2) - 2;
+  const y = 100 + r * Math.sin(rad - Math.PI/2);
+  t.style.cssText = `left:${x}px; top:${y}px; transform:rotate(${angle}deg); width:${i%6===0?8:4}px; opacity:${i%6===0?0.8:0.4};`;
+  tickWrap.appendChild(t);
+}
+// ─── DATA LINES ──────────────────────────────────────────────────────
+const dataLinesContainer = document.getElementById('dataLines');
+for (let i = 0; i < 6; i++) {
+  const line = document.createElement('div');
+  line.className = 'data-line';
+  const top = 10 + Math.random() * 80;
+  const width = 20 + Math.random() * 40;
+  const dur = 4 + Math.random() * 6;
+  const delay = Math.random() * 8;
+  line.style.cssText = `top:${top}%; width:${width}%; animation-duration:${dur}s; animation-delay:${delay}s;`;
+  dataLinesContainer.appendChild(line);
+}
+// ─── GYM SILHOUETTE ELEMENTS ──────────────────────────────────────────
+const gymElements = [
+  {
+    x: '4%', y: '55%', width: 130, delay: '1.2s',
+    svg: `<svg width="130" height="48" viewBox="0 0 130 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="12" width="10" height="24" rx="2" fill="rgba(255,196,0,0.18)"/>
+      <rect x="10" y="8" width="8" height="32" rx="2" fill="rgba(255,196,0,0.22)"/>
+      <rect x="18" y="14" width="46" height="20" rx="2" fill="rgba(255,196,0,0.12)"/>
+      <rect x="64" y="8" width="8" height="32" rx="2" fill="rgba(255,196,0,0.22)"/>
+      <rect x="72" y="12" width="10" height="24" rx="2" fill="rgba(255,196,0,0.18)"/>
+      <rect x="82" y="14" width="46" height="20" rx="2" fill="rgba(255,196,0,0.12)"/>
+      <rect x="128" y="8" width="2" height="32" rx="1" fill="rgba(255,196,0,0.3)"/>
+    </svg>`
+  },
+  {
+    x: '76%', y: '60%', width: 150, delay: '1.8s',
+    svg: `<svg width="150" height="56" viewBox="0 0 150 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="0" y="16" width="8" height="24" rx="2" fill="rgba(255,196,0,0.2)"/>
+      <rect x="8" y="10" width="10" height="36" rx="2" fill="rgba(255,196,0,0.25)"/>
+      <rect x="18" y="24" width="114" height="8" rx="2" fill="rgba(255,196,0,0.14)"/>
+      <rect x="132" y="10" width="10" height="36" rx="2" fill="rgba(255,196,0,0.25)"/>
+      <rect x="142" y="16" width="8" height="24" rx="2" fill="rgba(255,196,0,0.2)"/>
+    </svg>`
+  },
+  {
+    x: '2%', y: '72%', width: 80, delay: '2.2s',
+    svg: `<svg width="80" height="90" viewBox="0 0 80 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M28 30 Q20 22 20 15 Q20 5 40 5 Q60 5 60 15 Q60 22 52 30" stroke="rgba(255,196,0,0.3)" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <rect x="26" y="28" width="28" height="6" rx="3" fill="rgba(255,196,0,0.2)"/>
+      <ellipse cx="40" cy="62" rx="28" ry="26" fill="rgba(255,196,0,0.1)" stroke="rgba(255,196,0,0.25)" stroke-width="2"/>
+      <ellipse cx="40" cy="62" rx="16" ry="14" fill="rgba(255,196,0,0.06)"/>
+    </svg>`
+  },
+  {
+    x: '84%', y: '8%', width: 90, delay: '1.5s',
+    svg: `<svg width="90" height="90" viewBox="0 0 90 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="45" cy="45" r="42" stroke="rgba(255,196,0,0.2)" stroke-width="3" fill="rgba(255,196,0,0.04)"/>
+      <circle cx="45" cy="45" r="34" stroke="rgba(255,196,0,0.15)" stroke-width="2" fill="none"/>
+      <circle cx="45" cy="45" r="10" stroke="rgba(255,196,0,0.3)" stroke-width="2" fill="rgba(255,196,0,0.08)"/>
+      <line x1="45" y1="3" x2="45" y2="17" stroke="rgba(255,196,0,0.2)" stroke-width="2"/>
+      <line x1="45" y1="73" x2="45" y2="87" stroke="rgba(255,196,0,0.2)" stroke-width="2"/>
+      <line x1="3" y1="45" x2="17" y2="45" stroke="rgba(255,196,0,0.2)" stroke-width="2"/>
+      <line x1="73" y1="45" x2="87" y2="45" stroke="rgba(255,196,0,0.2)" stroke-width="2"/>
+    </svg>`
+  },
+  {
+    x: '1%', y: '6%', width: 120, delay: '2.5s',
+    svg: `<svg width="120" height="70" viewBox="0 0 120 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="5" y="10" width="6" height="18" rx="2" fill="rgba(255,196,0,0.22)"/>
+      <rect x="11" y="6" width="8" height="26" rx="2" fill="rgba(255,196,0,0.28)"/>
+      <rect x="19" y="14" width="82" height="10" rx="2" fill="rgba(255,196,0,0.14)"/>
+      <rect x="101" y="6" width="8" height="26" rx="2" fill="rgba(255,196,0,0.28)"/>
+      <rect x="109" y="10" width="6" height="18" rx="2" fill="rgba(255,196,0,0.22)"/>
+      <rect x="30" y="40" width="60" height="8" rx="3" fill="rgba(255,196,0,0.12)"/>
+      <rect x="35" y="48" width="4" height="20" rx="2" fill="rgba(255,196,0,0.1)"/>
+      <rect x="81" y="48" width="4" height="20" rx="2" fill="rgba(255,196,0,0.1)"/>
+    </svg>`
+  },
+  {
+    x: '78%', y: '74%', width: 110, delay: '2.0s',
+    svg: `<svg width="110" height="80" viewBox="0 0 110 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="50" width="90" height="8" rx="4" fill="rgba(255,196,0,0.14)"/>
+      <line x1="25" y1="50" x2="20" y2="15" stroke="rgba(255,196,0,0.25)" stroke-width="3" stroke-linecap="round"/>
+      <line x1="85" y1="50" x2="90" y2="15" stroke="rgba(255,196,0,0.25)" stroke-width="3" stroke-linecap="round"/>
+      <line x1="20" y1="15" x2="90" y2="15" stroke="rgba(255,196,0,0.2)" stroke-width="2" stroke-linecap="round"/>
+      <rect x="40" y="8" width="30" height="14" rx="3" stroke="rgba(255,196,0,0.3)" stroke-width="1.5" fill="rgba(255,196,0,0.06)"/>
+      <line x1="20" y1="55" x2="35" y2="55" stroke="rgba(255,196,0,0.1)" stroke-width="1"/>
+      <line x1="50" y1="55" x2="65" y2="55" stroke="rgba(255,196,0,0.1)" stroke-width="1"/>
+      <line x1="80" y1="55" x2="90" y2="55" stroke="rgba(255,196,0,0.1)" stroke-width="1"/>
+    </svg>`
+  },
+];
+const gymSilsContainer = document.getElementById('gymSils');
+gymElements.forEach((el, i) => {
+  const wrapper = document.createElement('div');
+  wrapper.className = 'gym-sil';
+  wrapper.style.cssText = `left:${el.x}; top:${el.y}; animation-delay:${el.delay};`;
+  wrapper.innerHTML = el.svg;
+  gymSilsContainer.appendChild(wrapper);
+});
+// ─── THREE.JS BACKGROUND ─────────────────────────────────────────────
+(function initBg() {
+  const canvas = document.getElementById('bg-canvas');
+  const scene  = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(70, window.innerWidth/window.innerHeight, 0.1, 1000);
+  camera.position.z = 4;
+  const renderer = new THREE.WebGLRenderer({ canvas, alpha:true, antialias:true });
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  const starGeo = new THREE.BufferGeometry();
+  const starCount = 600;
+  const starPos = new Float32Array(starCount * 3);
+  const starSizes = new Float32Array(starCount);
+  for (let i = 0; i < starCount; i++) {
+    starPos[i*3]   = (Math.random() - 0.5) * 20;
+    starPos[i*3+1] = (Math.random() - 0.5) * 20;
+    starPos[i*3+2] = (Math.random() - 0.5) * 10;
+    starSizes[i]   = Math.random() * 1.5 + 0.3;
+  }
+  starGeo.setAttribute('position', new THREE.BufferAttribute(starPos, 3));
+  starGeo.setAttribute('size', new THREE.BufferAttribute(starSizes, 1));
+  const starMat = new THREE.ShaderMaterial({
+    uniforms: { time: { value: 0 } },
+    vertexShader: `
+      attribute float size;
+      uniform float time;
+      varying float vAlpha;
+      void main() {
+        vAlpha = 0.3 + 0.3 * sin(time * 1.5 + position.x * 5.0);
+        vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+        gl_PointSize = size * (280.0 / -mvPos.z);
+        gl_Position = projectionMatrix * mvPos;
+      }
+    `,
+    fragmentShader: `
+      varying float vAlpha;
+      void main() {
+        float d = length(gl_PointCoord - vec2(0.5));
+        if (d > 0.5) discard;
+        float a = vAlpha * (1.0 - d * 2.0);
+        gl_FragColor = vec4(1.0, 0.85, 0.2, a);
+      }
+    `,
+    transparent: true,
+    depthWrite: false
+  });
+  const stars = new THREE.Points(starGeo, starMat);
+  scene.add(stars);
+  const torusGeo1 = new THREE.TorusGeometry(1.8, 0.003, 8, 120);
+  const torusMat1 = new THREE.MeshBasicMaterial({ color: 0xffc400, transparent:true, opacity:0.08 });
+  const torus1 = new THREE.Mesh(torusGeo1, torusMat1);
+  torus1.rotation.x = Math.PI / 3;
+  scene.add(torus1);
+  const torusGeo2 = new THREE.TorusGeometry(2.4, 0.002, 8, 120);
+  const torusMat2 = new THREE.MeshBasicMaterial({ color: 0xffc400, transparent:true, opacity:0.05 });
+  const torus2 = new THREE.Mesh(torusGeo2, torusMat2);
+  torus2.rotation.x = Math.PI / 5;
+  torus2.rotation.y = Math.PI / 4;
+  scene.add(torus2);
+  function makeDumbbell(x, y, z, scale) {
+    const group = new THREE.Group();
+    const barGeo = new THREE.CylinderGeometry(0.02*scale, 0.02*scale, 0.5*scale, 6);
+    const barMat = new THREE.MeshBasicMaterial({ color: 0xffc400, transparent:true, opacity:0.15 });
+    const bar = new THREE.Mesh(barGeo, barMat);
+    bar.rotation.z = Math.PI / 2;
+    group.add(bar);
+    [-0.27, 0.27].forEach(ox => {
+      const wGeo = new THREE.CylinderGeometry(0.07*scale, 0.07*scale, 0.1*scale, 8);
+      const wMat = new THREE.MeshBasicMaterial({ color: 0xffc400, transparent:true, opacity:0.2 });
+      const w = new THREE.Mesh(wGeo, wMat);
+      w.rotation.z = Math.PI / 2;
+      w.position.x = ox * scale;
+      group.add(w);
+    });
+    group.position.set(x, y, z);
+    return group;
+  }
+  const dumbbells3d = [];
+  const dbPositions = [
+    [-3.5, 1.5, -1], [3.2, -1.2, -1.5], [-2.8, -2, -0.8],
+    [2.5, 2, -1.2], [-1.5, 2.5, -2], [3.8, 0.5, -0.5]
+  ];
+  dbPositions.forEach(([x,y,z]) => {
+    const db = makeDumbbell(x, y, z, 1 + Math.random() * 0.5);
+    db.rotation.z = Math.random() * Math.PI;
+    db.userData = {
+      rx: (Math.random()-0.5)*0.005,
+      ry: (Math.random()-0.5)*0.005,
+      rz: (Math.random()-0.5)*0.003,
+      vy: (Math.random()-0.5)*0.002
+    };
+    scene.add(db);
+    dumbbells3d.push(db);
+  });
+  function makePlate(x, y, z) {
+    const group = new THREE.Group();
+    const outerGeo = new THREE.TorusGeometry(0.18, 0.035, 6, 24);
+    const mat = new THREE.MeshBasicMaterial({ color: 0xffc400, transparent:true, opacity:0.12 });
+    group.add(new THREE.Mesh(outerGeo, mat));
+    const innerGeo = new THREE.TorusGeometry(0.08, 0.015, 6, 16);
+    const mat2 = new THREE.MeshBasicMaterial({ color: 0xffc400, transparent:true, opacity:0.1 });
+    group.add(new THREE.Mesh(innerGeo, mat2));
+    group.position.set(x, y, z);
+    return group;
+  }
+  const plates3d = [];
+  [[-4, 0.5, -2], [4, -0.8, -1.8], [0, 3, -2.5], [-3, -1.5, -1.5]].forEach(([x,y,z]) => {
+    const p = makePlate(x, y, z);
+    p.rotation.x = Math.random() * Math.PI;
+    p.rotation.y = Math.random() * Math.PI;
+    p.userData = {
+      rx: (Math.random()-0.5)*0.004,
+      ry: (Math.random()-0.5)*0.006
+    };
+    scene.add(p);
+    plates3d.push(p);
+  });
+  const shards = [];
+  for (let i = 0; i < 8; i++) {
+    const geo = new THREE.TetrahedronGeometry(0.04 + Math.random() * 0.05);
+    const mat = new THREE.MeshBasicMaterial({
+      color: 0xffc400,
+      transparent: true,
+      opacity: 0.1 + Math.random() * 0.08,
+      wireframe: Math.random() > 0.4
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(
+      (Math.random() - 0.5) * 6,
+      (Math.random() - 0.5) * 4,
+      (Math.random() - 0.5) * 2
+    );
+    mesh.userData = {
+      vx: (Math.random() - 0.5) * 0.003,
+      vy: (Math.random() - 0.5) * 0.003,
+      rx: (Math.random() - 0.5) * 0.01,
+      ry: (Math.random() - 0.5) * 0.01
+    };
+    scene.add(mesh);
+    shards.push(mesh);
+  }
+  let mouseX = 0, mouseY = 0;
+  document.addEventListener('mousemove', e => {
+    mouseX = (e.clientX / window.innerWidth  - 0.5) * 0.6;
+    mouseY = (e.clientY / window.innerHeight - 0.5) * 0.4;
+  });
+  window.addEventListener('resize', () => {
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+  let t = 0;
+  function animate() {
+    requestAnimationFrame(animate);
+    t += 0.01;
+    starMat.uniforms.time.value = t;
+    stars.rotation.y += 0.0005;
+    stars.rotation.x += 0.0002;
+    torus1.rotation.z += 0.002;
+    torus2.rotation.y += 0.0015;
+    torus2.rotation.z -= 0.001;
+    dumbbells3d.forEach(db => {
+      db.rotation.x += db.userData.rx;
+      db.rotation.y += db.userData.ry;
+      db.rotation.z += db.userData.rz;
+      db.position.y += db.userData.vy;
+      if (Math.abs(db.position.y) > 3) db.userData.vy *= -1;
+    });
+    plates3d.forEach(p => {
+      p.rotation.x += p.userData.rx;
+      p.rotation.y += p.userData.ry;
+    });
+    shards.forEach(s => {
+      s.position.x += s.userData.vx;
+      s.position.y += s.userData.vy;
+      s.rotation.x += s.userData.rx;
+      s.rotation.y += s.userData.ry;
+      if (Math.abs(s.position.x) > 4) s.userData.vx *= -1;
+      if (Math.abs(s.position.y) > 3) s.userData.vy *= -1;
+    });
+    camera.position.x += (mouseX - camera.position.x) * 0.02;
+    camera.position.y += (-mouseY - camera.position.y) * 0.02;
+    renderer.render(scene, camera);
+  }
+  animate();
+})();
+// ─── PROGRESS SYSTEM ─────────────────────────────────────────────────
+const progFill  = document.getElementById('progFill');
+const pctText   = document.getElementById('pctText');
+const statusEl  = document.getElementById('statusText');
+const enterBtn  = document.getElementById('enter-btn');
+const messages = [
+  { at: 0,   msg: 'Initializing core systems…' },
+  { at: 12,  msg: 'Calibrating energy matrix…' },
+  { at: 26,  msg: 'Loading training protocols…' },
+  { at: 40,  msg: 'Syncing neural performance data…' },
+  { at: 55,  msg: 'Compiling supplement database…' },
+  { at: 68,  msg: 'Activating cinematic engine…' },
+  { at: 80,  msg: 'Building your universe…' },
+  { at: 92,  msg: 'Finalizing elite experience…' },
+  { at: 99,  msg: 'All systems operational.' },
+];
+let progress = 0;
+let done = false;
+function getMsg(pct) {
+  let msg = messages[0].msg;
+  for (const m of messages) { if (pct >= m.at) msg = m.msg; }
+  return msg;
+}
+function tick() {
+  if (done) return;
+  const speed = 0.35 * Math.pow(1 - progress/100, 1.2) + 0.05;
+  progress = Math.min(100, progress + speed);
+  const pct = Math.floor(progress);
+  progFill.style.width = progress + '%';
+  pctText.textContent  = pct + '%';
+  statusEl.textContent = getMsg(pct);
+  if (pct >= 100) {
+    done = true;
+    statusEl.textContent = 'Universe ready. Enter when ready.';
+    enterBtn.classList.add('show');
+    return;
+  }
+  requestAnimationFrame(tick);
+}
+setTimeout(tick, 800);
+// ─── ENTER SITE ──────────────────────────────────────────────────────
+function enterSite() {
+  const shutter = document.getElementById('shutter');
+  shutter.classList.add('closing');
   setTimeout(() => {
-    
-    // fade out effect
-    document.body.style.transition = "1s ease";
-    document.body.style.opacity = "0";
-
-    // redirect after fade
-    setTimeout(() => {
-      window.location.href = "home.html";
-    }, 900);
-
-  }, LOADER_TIME);
+    shutter.classList.remove('closing');
+    shutter.classList.add('opening');
+    setTimeout(() => shutter.classList.remove('opening'), 900);
+  }, 1000);
+}
 </script>
-
 </body>
-
 </html>
